@@ -34,6 +34,8 @@ namespace Biris_Tudor_Lab2.Controllers
             }
 
             var author = await _context.Authors
+                .Include(a => a.Books)
+
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (author == null)
             {

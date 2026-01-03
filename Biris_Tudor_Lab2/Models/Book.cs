@@ -15,6 +15,5 @@ namespace Biris_Tudor_Lab2.Models
         public Genre? Genre { get; set; }
         public ICollection<Order>? Orders { get; set; }
 
-        public ICollection<Author>? Authors { get; set; }
     }
 }

@@ -30,9 +30,6 @@ namespace Biris_Tudor_Lab2.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<int?>("BookID")
-                        .HasColumnType("int");
-
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -42,8 +39,6 @@ namespace Biris_Tudor_Lab2.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
-
-                    b.HasIndex("BookID");
 
                     b.ToTable("Authors");
                 });
@@ -133,6 +128,9 @@ namespace Biris_Tudor_Lab2.Migrations
                     b.Property<int?>("CustomerID")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("OrderID");
 
                     b.HasIndex("BookID");
@@ -142,17 +140,10 @@ namespace Biris_Tudor_Lab2.Migrations
                     b.ToTable("Order");
                 });
 
-            modelBuilder.Entity("Biris_Tudor_Lab2.Models.Author", b =>
-                {
-                    b.HasOne("Biris_Tudor_Lab2.Models.Book", null)
-                        .WithMany("Authors")
-                        .HasForeignKey("BookID");
-                });
-
             modelBuilder.Entity("Biris_Tudor_Lab2.Models.Book", b =>
                 {
                     b.HasOne("Biris_Tudor_Lab2.Models.Author", "Author")
-                        .WithMany()
+                        .WithMany("Books")
                         .HasForeignKey("AuthorID");
 
                     b.HasOne("Biris_Tudor_Lab2.Models.Genre", "Genre")
@@ -179,10 +170,13 @@ namespace Biris_Tudor_Lab2.Migrations
                     b.Navigation("Customer");
                 });
 
+            modelBuilder.Entity("Biris_Tudor_Lab2.Models.Author", b =>
+                {
+                    b.Navigation("Books");
+                });
+
             modelBuilder.Entity("Biris_Tudor_Lab2.Models.Book", b =>
                 {
-                    b.Navigation("Authors");
-
                     b.Navigation("Orders");
                 });
 

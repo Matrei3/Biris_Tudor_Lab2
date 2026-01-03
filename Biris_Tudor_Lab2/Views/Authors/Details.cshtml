@@ -24,6 +24,24 @@
         </dd>
     </dl>
 </div>
+
+@if (Model.Books != null && Model.Books.Any())
+{
+    <h4>Books by this author</h4>
+    <ul>
+        @foreach (var book in Model.Books)
+        {
+            <li>
+                @book.Title
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>This author has no books.</p>
+}
+
 <div>
     <a asp-action="Edit" asp-route-id="@Model?.ID">Edit</a> |
     <a asp-action="Index">Back to List</a>
